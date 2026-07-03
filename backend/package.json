@@ -1,0 +1,36 @@
+{
+  "name": "docuteach-ai-backend",
+  "version": "1.0.0",
+  "description": "Document Management System for Lecturers with AI",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node --no-deprecation src/app.js",
+    "dev": "nodemon --no-deprecation src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "mysql2": "^3.11.0",
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "multer": "^2.0.0-rc.4",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.2.0",
+    "morgan": "^1.10.0",
+    "winston": "^3.14.2",
+    "uuid": "^10.0.0",
+    "pdf-parse": "^1.1.1",
+    "mammoth": "^1.8.0",
+    "textract": "^2.5.0",
+    "natural": "^6.10.4",
+    "csv-parser": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "overrides": {
+    "multer": "^2.0.0-rc.4"
+  }
+}

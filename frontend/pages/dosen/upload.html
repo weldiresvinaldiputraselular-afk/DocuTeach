@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dokumen - DocuTeach AI</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <link href="../../assets/css/dark-mode.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> DocuTeach AI</h3>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-th-large" aria-hidden="true"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="upload.html" aria-current="page">
+                        <i class="fas fa-upload" aria-hidden="true"></i> Upload Dokumen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="dokumen-saya.html">
+                        <i class="fas fa-file-alt" aria-hidden="true"></i> Dokumen Saya
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analisis-ai.html">
+                        <i class="fas fa-robot" aria-hidden="true"></i> Analisis AI
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()" aria-label="Logout">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <nav class="navbar-top d-flex justify-content-between align-items-center" aria-label="Top Navigation">
+                <div>
+                    <button class="btn btn-link d-md-none" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h5 class="d-inline mb-0">Upload Dokumen</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i> 
+                        <span id="usernameDisplay">Dosen</span>
+                    </span>
+                    <button class="btn btn-link" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()" aria-label="Logout from application">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                    </button>
+                </div>
+            </nav>
+
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-upload" aria-hidden="true"></i> Upload Dokumen Baru</h6>
+                </div>
+                <div class="card-body">
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <div class="form-group mb-3">
+                                    <label for="file" class="form-label">
+                                        <i class="fas fa-file" aria-hidden="true"></i> Pilih File <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="file" class="form-control" id="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.rar" required>
+                                    <small class="text-muted">Format yang didukung: PDF, DOC, DOCX, PPT, PPTX, ZIP, RAR (Max 50MB)</small>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group mb-3">
+                                    <label for="judul" class="form-label">
+                                        <i class="fas fa-heading" aria-hidden="true"></i> Judul <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="judul" placeholder="Masukkan judul dokumen" required>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group mb-3">
+                                    <label for="deskripsi" class="form-label">
+                                        <i class="fas fa-align-left" aria-hidden="true"></i> Deskripsi
+                                    </label>
+                                    <textarea class="form-control" id="deskripsi" rows="3" placeholder="Masukkan deskripsi dokumen (opsional)"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="kategori" class="form-label">
+                                        <i class="fas fa-folder" aria-hidden="true"></i> Kategori <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-control" id="kategori" required>
+                                        <option value="">Pilih Kategori</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="semester" class="form-label">
+                                        <i class="fas fa-calendar-alt" aria-hidden="true"></i> Semester
+                                    </label>
+                                    <select class="form-control" id="semester">
+                                        <option value="">Pilih Semester</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="mata_kuliah" class="form-label">
+                                        <i class="fas fa-book" aria-hidden="true"></i> Mata Kuliah
+                                    </label>
+                                    <select class="form-control" id="mata_kuliah">
+                                        <option value="">Pilih Mata Kuliah</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="tahun_akademik" class="form-label">
+                                        <i class="fas fa-calendar" aria-hidden="true"></i> Tahun Akademik
+                                    </label>
+                                    <input type="text" class="form-control" id="tahun_akademik" placeholder="Contoh: 2024/2025">
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" class="form-check-input" id="is_public">
+                                    <label class="form-check-label" for="is_public">
+                                        <i class="fas fa-globe" aria-hidden="true"></i> Jadikan publik (dapat dilihat oleh semua)
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <strong>Informasi:</strong> Setelah upload, sistem akan secara otomatis mendeteksi kemiripan dengan dokumen lain.
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary" id="uploadBtn">
+                                    <i class="fas fa-upload" aria-hidden="true"></i> Upload Dokumen
+                                </button>
+                                <a href="dashboard.html" class="btn btn-secondary">Batal</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Upload Progress -->
+            <div id="uploadProgress" class="upload-progress-container">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sedang Mengupload...</h6>
+                        <div class="progress-wrapper">
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" 
+                                     aria-valuenow="0" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100"
+                                     aria-label="Upload progress"
+                                     id="progressBar">0%</div>
+                            </div>
+                        </div>
+                        <p class="status-text" id="uploadStatus">Mempersiapkan upload...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+    
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            if (usernameDisplay && user.username) usernameDisplay.textContent = user.username;
+            loadDropdowns();
+        });
+
+        async function loadDropdowns() {
+            try {
+                const token = localStorage.getItem('token');
+                
+                const kategoriRes = await fetch(`${API_URL}/kategori`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const kategoriData = await kategoriRes.json();
+                if (kategoriData.success) {
+                    const select = document.getElementById('kategori');
+                    kategoriData.data.forEach(k => {
+                        select.innerHTML += `<option value="${k.id}">${k.nama}</option>`;
+                    });
+                }
+
+                const semesterRes = await fetch(`${API_URL}/semester`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const semesterData = await semesterRes.json();
+                if (semesterData.success) {
+                    const select = document.getElementById('semester');
+                    semesterData.data.forEach(s => {
+                        select.innerHTML += `<option value="${s.id}">${s.nama}</option>`;
+                    });
+                }
+
+                const mkRes = await fetch(`${API_URL}/mata-kuliah`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const mkData = await mkRes.json();
+                if (mkData.success) {
+                    const select = document.getElementById('mata_kuliah');
+                    mkData.data.forEach(mk => {
+                        select.innerHTML += `<option value="${mk.id}">${mk.nama}</option>`;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading dropdowns:', error);
+            }
+        }
+
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const file = document.getElementById('file').files[0];
+            const judul = document.getElementById('judul').value.trim();
+            const deskripsi = document.getElementById('deskripsi').value.trim();
+            const kategori = document.getElementById('kategori').value;
+            const semester = document.getElementById('semester').value;
+            const mata_kuliah = document.getElementById('mata_kuliah').value;
+            const tahun_akademik = document.getElementById('tahun_akademik').value.trim();
+            const is_public = document.getElementById('is_public').checked;
+
+            if (!file) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Pilih file terlebih dahulu!' });
+                return;
+            }
+
+            if (!judul) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Judul harus diisi!' });
+                return;
+            }
+
+            if (!kategori) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Pilih kategori!' });
+                return;
+            }
+
+            if (file.size > 50 * 1024 * 1024) {
+                Swal.fire({ icon: 'error', title: 'File Terlalu Besar', text: 'Ukuran file maksimal 50MB!' });
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('judul', judul);
+            formData.append('deskripsi', deskripsi);
+            formData.append('kategori_id', kategori);
+            formData.append('semester_id', semester);
+            formData.append('mata_kuliah_id', mata_kuliah);
+            formData.append('tahun_akademik', tahun_akademik || new Date().getFullYear() + '/' + (new Date().getFullYear() + 1));
+            formData.append('is_public', is_public);
+
+            const btn = document.getElementById('uploadBtn');
+            const progressDiv = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const uploadStatus = document.getElementById('uploadStatus');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengupload...';
+            progressDiv.classList.add('show');
+
+            try {
+                const token = localStorage.getItem('token');
+                
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', `${API_URL}/dokumen/upload`, true);
+                xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+
+                xhr.upload.addEventListener('progress', function(e) {
+                    if (e.lengthComputable) {
+                        const percent = Math.round((e.loaded / e.total) * 100);
+                        progressBar.style.width = percent + '%';
+                        progressBar.textContent = percent + '%';
+                        progressBar.setAttribute('aria-valuenow', percent);
+                        uploadStatus.textContent = `Mengupload... ${percent}%`;
+                    }
+                });
+
+                xhr.onload = function() {
+                    if (xhr.status === 201 || xhr.status === 200) {
+                        const data = JSON.parse(xhr.responseText);
+                        if (data.success) {
+                            progressBar.style.width = '100%';
+                            progressBar.textContent = '100%';
+                            progressBar.setAttribute('aria-valuenow', '100');
+                            uploadStatus.textContent = 'Upload selesai! Memproses dokumen...';
+                            
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Upload Berhasil!',
+                                text: 'Dokumen berhasil diupload dan sedang diproses oleh AI.',
+                                confirmButtonColor: '#1a73e8'
+                            }).then(() => {
+                                window.location.href = 'dokumen-saya.html';
+                            });
+                        } else {
+                            throw new Error(data.message);
+                        }
+                    } else {
+                        const data = JSON.parse(xhr.responseText);
+                        throw new Error(data.message || 'Upload gagal');
+                    }
+                };
+
+                xhr.onerror = function() {
+                    throw new Error('Gagal terhubung ke server');
+                };
+
+                xhr.send(formData);
+
+            } catch (error) {
+                console.error('Upload error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Upload Gagal',
+                    text: error.message || 'Terjadi kesalahan saat upload',
+                    confirmButtonColor: '#1a73e8'
+                });
+                progressDiv.classList.remove('show');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-upload"></i> Upload Dokumen';
+            }
+        });
+    </script>
+</body>
+</html>

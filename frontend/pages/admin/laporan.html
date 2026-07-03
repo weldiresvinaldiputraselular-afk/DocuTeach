@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - DocuTeach AI</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <link href="../../assets/css/dark-mode.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> DocuTeach AI</h3>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-th-large" aria-hidden="true"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="users.html"><i class="fas fa-users" aria-hidden="true"></i> User</a></li>
+                <li class="nav-item"><a class="nav-link" href="dosen.html"><i class="fas fa-user-tie" aria-hidden="true"></i> Dosen</a></li>
+                <li class="nav-item"><a class="nav-link" href="program-studi.html"><i class="fas fa-university" aria-hidden="true"></i> Program Studi</a></li>
+                <li class="nav-item"><a class="nav-link" href="mata-kuliah.html"><i class="fas fa-book" aria-hidden="true"></i> Mata Kuliah</a></li>
+                <li class="nav-item"><a class="nav-link" href="semester.html"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Semester</a></li>
+                <li class="nav-item"><a class="nav-link" href="kategori.html"><i class="fas fa-folder" aria-hidden="true"></i> Kategori Dokumen</a></li>
+                <li class="nav-item"><a class="nav-link" href="dokumen.html"><i class="fas fa-file-alt" aria-hidden="true"></i> Dokumen</a></li>
+                <li class="nav-item"><a class="nav-link" href="similarity.html"><i class="fas fa-robot" aria-hidden="true"></i> AI Similarity</a></li>
+                <li class="nav-item"><a class="nav-link active" href="laporan.html" aria-current="page"><i class="fas fa-chart-bar" aria-hidden="true"></i> Laporan</a></li>
+                <li class="nav-item"><a class="nav-link" href="backup.html"><i class="fas fa-database" aria-hidden="true"></i> Backup Database</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="logout()" aria-label="Logout"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-content">
+            <nav class="navbar-top d-flex justify-content-between align-items-center" aria-label="Top Navigation">
+                <div>
+                    <button class="btn btn-link d-md-none" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h5 class="d-inline mb-0">Laporan</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted"><i class="fas fa-user-circle" aria-hidden="true"></i> <span id="usernameDisplay">Admin</span></span>
+                    <button class="btn btn-link" onclick="toggleDarkMode()" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()" aria-label="Logout from application"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</button>
+                </div>
+            </nav>
+
+            <!-- Statistik -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stats-card stats-card-blue">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="stats-number" id="totalDokumen">0</div>
+                                <div class="stats-label">Total Dokumen</div>
+                            </div>
+                            <div class="icon icon-blue"><i class="fas fa-file-alt"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card stats-card-green">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="stats-number" id="totalDosen">0</div>
+                                <div class="stats-label">Total Dosen</div>
+                            </div>
+                            <div class="icon icon-green"><i class="fas fa-user-tie"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card stats-card-yellow">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="stats-number" id="totalMatakuliah">0</div>
+                                <div class="stats-label">Total Mata Kuliah</div>
+                            </div>
+                            <div class="icon icon-yellow"><i class="fas fa-book"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card stats-card-red">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="stats-number" id="highSimilarity">0</div>
+                                <div class="stats-label">Similarity Tinggi</div>
+                            </div>
+                            <div class="icon icon-red"><i class="fas fa-exclamation-triangle"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-line"></i> Upload Bulanan</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="fas fa-chart-pie"></i> Dokumen per Kategori</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Laporan -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0"><i class="fas fa-table"></i> Laporan Dokumen</h6>
+                    <button class="btn btn-sm btn-success" onclick="exportReport()">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="laporanTable" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Judul</th>
+                                    <th>Dosen</th>
+                                    <th>Kategori</th>
+                                    <th>Mata Kuliah</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="laporanTableBody">
+                                <tr><td colspan="7" class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let laporanTable = null;
+        let monthlyChart = null;
+        let categoryChart = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            if (usernameDisplay && user.username) usernameDisplay.textContent = user.username;
+            loadDashboardData();
+            loadLaporan();
+        });
+
+        async function loadDashboardData() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dashboard/admin`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const stats = data.data.stats;
+                    document.getElementById('totalDokumen').textContent = stats.total_dokumen || 0;
+                    document.getElementById('totalDosen').textContent = stats.total_dosen || 0;
+                    document.getElementById('totalMatakuliah').textContent = stats.total_matakuliah || 0;
+                    document.getElementById('highSimilarity').textContent = stats.high_similarity_count || 0;
+                    
+                    updateCharts(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        function updateCharts(data) {
+            // Monthly Chart
+            const monthlyCtx = document.getElementById('monthlyChart');
+            if (monthlyCtx && typeof Chart !== 'undefined') {
+                const monthlyData = data.monthlyUploads || [];
+                if (monthlyChart) monthlyChart.destroy();
+                
+                monthlyChart = new Chart(monthlyCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: monthlyData.map(item => item.month || ''),
+                        datasets: [{
+                            label: 'Jumlah Upload',
+                            data: monthlyData.map(item => item.count || 0),
+                            borderColor: '#1a73e8',
+                            backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                    }
+                });
+            }
+
+            // Category Chart
+            const categoryCtx = document.getElementById('categoryChart');
+            if (categoryCtx && typeof Chart !== 'undefined') {
+                const categoryData = data.categoryStats || [];
+                const colors = ['#1a73e8', '#34a853', '#fbbc04', '#ea4335', '#9c27b0', '#00bcd4'];
+                if (categoryChart) categoryChart.destroy();
+                
+                categoryChart = new Chart(categoryCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: categoryData.map(item => item.category || ''),
+                        datasets: [{
+                            data: categoryData.map(item => item.count || 0),
+                            backgroundColor: colors.slice(0, categoryData.length),
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { padding: 10, usePointStyle: true } }
+                        }
+                    }
+                });
+            }
+        }
+
+        async function loadLaporan() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dokumen?limit=500`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) renderLaporan(data.data);
+            } catch (error) {
+                console.error('Error loading laporan:', error);
+            }
+        }
+
+        function renderLaporan(data) {
+            const tbody = document.getElementById('laporanTableBody');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            data.forEach(d => {
+                const statusColors = {
+                    'uploaded': 'secondary',
+                    'processing': 'warning',
+                    'processed': 'success',
+                    'error': 'danger'
+                };
+                html += `
+                    <tr>
+                        <td>${d.id}</td>
+                        <td>${d.judul || '-'}</td>
+                        <td>${d.dosen_nama || '-'}</td>
+                        <td><span class="badge bg-primary">${d.kategori_nama || '-'}</span></td>
+                        <td>${d.mata_kuliah_nama || '-'}</td>
+                        <td><small>${new Date(d.upload_date).toLocaleDateString('id-ID')}</small></td>
+                        <td><span class="badge bg-${statusColors[d.status] || 'secondary'}">${d.status || 'uploaded'}</span></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            if (laporanTable) laporanTable.destroy();
+            laporanTable = $('#laporanTable').DataTable({
+                responsive: true,
+                language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json' },
+                order: [[0, 'desc']],
+                pageLength: 25
+            });
+        }
+
+        function exportReport() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Export Laporan',
+                text: 'Fitur export sedang dalam pengembangan',
+                confirmButtonColor: '#1a73e8'
+            });
+        }
+    </script>
+</body>
+</html>

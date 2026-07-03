@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Semester - DocuTeach AI</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <link href="../../assets/css/dark-mode.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> DocuTeach AI</h3>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-th-large" aria-hidden="true"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="users.html"><i class="fas fa-users" aria-hidden="true"></i> User</a></li>
+                <li class="nav-item"><a class="nav-link" href="dosen.html"><i class="fas fa-user-tie" aria-hidden="true"></i> Dosen</a></li>
+                <li class="nav-item"><a class="nav-link" href="program-studi.html"><i class="fas fa-university" aria-hidden="true"></i> Program Studi</a></li>
+                <li class="nav-item"><a class="nav-link" href="mata-kuliah.html"><i class="fas fa-book" aria-hidden="true"></i> Mata Kuliah</a></li>
+                <li class="nav-item"><a class="nav-link active" href="semester.html" aria-current="page"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Semester</a></li>
+                <li class="nav-item"><a class="nav-link" href="kategori.html"><i class="fas fa-folder" aria-hidden="true"></i> Kategori Dokumen</a></li>
+                <li class="nav-item"><a class="nav-link" href="dokumen.html"><i class="fas fa-file-alt" aria-hidden="true"></i> Dokumen</a></li>
+                <li class="nav-item"><a class="nav-link" href="similarity.html"><i class="fas fa-robot" aria-hidden="true"></i> AI Similarity</a></li>
+                <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-chart-bar" aria-hidden="true"></i> Laporan</a></li>
+                <li class="nav-item"><a class="nav-link" href="backup.html"><i class="fas fa-database" aria-hidden="true"></i> Backup Database</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="logout()" aria-label="Logout"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-content">
+            <nav class="navbar-top d-flex justify-content-between align-items-center" aria-label="Top Navigation">
+                <div>
+                    <button class="btn btn-link d-md-none" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h5 class="d-inline mb-0">Manajemen Semester</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted"><i class="fas fa-user-circle" aria-hidden="true"></i> <span id="usernameDisplay">Admin</span></span>
+                    <button class="btn btn-link" onclick="toggleDarkMode()" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()" aria-label="Logout from application"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</button>
+                </div>
+            </nav>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 class="mb-0">Daftar Semester</h5>
+                    <small class="text-muted">Kelola semester akademik</small>
+                </div>
+                <button class="btn btn-primary" onclick="showAddSemesterModal()">
+                    <i class="fas fa-plus"></i> Tambah Semester
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="semesterTable" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama Semester</th>
+                                    <th>Tahun Akademik</th>
+                                    <th>Periode</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="semesterTableBody">
+                                <tr><td colspan="8" class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Semester -->
+    <div class="modal fade" id="semesterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="semesterModalTitle">Tambah Semester</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="semesterForm">
+                        <input type="hidden" id="semesterId">
+                        <div class="form-group mb-3">
+                            <label for="semester_nama" class="form-label">Nama Semester <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="semester_nama" placeholder="Contoh: Semester Ganjil 2024/2025" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="semester_tahun" class="form-label">Tahun Akademik <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="semester_tahun" placeholder="Contoh: 2024/2025" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="semester_periode" class="form-label">Periode <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="semester_periode" required>
+                                        <option value="ganjil">Ganjil</option>
+                                        <option value="genap">Genap</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="semester_mulai" class="form-label">Tanggal Mulai <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="semester_mulai" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="semester_selesai" class="form-label">Tanggal Selesai <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="semester_selesai" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="semester_active" class="form-label">Status Aktif</label>
+                            <select class="form-control" id="semester_active">
+                                <option value="0">Tidak Aktif</option>
+                                <option value="1">Aktif</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSemester()">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+    
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let semesterTable = null;
+        let isEditingSemester = false;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            if (usernameDisplay && user.username) usernameDisplay.textContent = user.username;
+            loadSemester();
+        });
+
+        async function loadSemester() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/semester`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) renderSemester(data.data);
+            } catch (error) {
+                console.error('Error loading semester:', error);
+            }
+        }
+
+        function renderSemester(data) {
+            const tbody = document.getElementById('semesterTableBody');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Belum ada data semester</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            data.forEach(s => {
+                const statusBadge = s.is_active 
+                    ? '<span class="badge bg-success">Aktif</span>' 
+                    : '<span class="badge bg-secondary">Tidak Aktif</span>';
+                const periodeBadge = s.periode === 'ganjil' 
+                    ? '<span class="badge bg-primary">Ganjil</span>' 
+                    : '<span class="badge bg-warning">Genap</span>';
+
+                html += `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td><strong>${s.nama}</strong></td>
+                        <td>${s.tahun_akademik}</td>
+                        <td>${periodeBadge}</td>
+                        <td>${new Date(s.tanggal_mulai).toLocaleDateString('id-ID')}</td>
+                        <td>${new Date(s.tanggal_selesai).toLocaleDateString('id-ID')}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editSemester(${s.id})" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteSemester(${s.id})" title="Hapus"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            if (semesterTable) semesterTable.destroy();
+            semesterTable = $('#semesterTable').DataTable({
+                responsive: true,
+                language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json' },
+                order: [[0, 'desc']]
+            });
+        }
+
+        function showAddSemesterModal() {
+            isEditingSemester = false;
+            document.getElementById('semesterModalTitle').textContent = 'Tambah Semester';
+            document.getElementById('semesterId').value = '';
+            document.getElementById('semester_nama').value = '';
+            document.getElementById('semester_tahun').value = '';
+            document.getElementById('semester_periode').value = 'ganjil';
+            document.getElementById('semester_mulai').value = '';
+            document.getElementById('semester_selesai').value = '';
+            document.getElementById('semester_active').value = '0';
+            const modal = new bootstrap.Modal(document.getElementById('semesterModal'));
+            modal.show();
+        }
+
+        async function editSemester(id) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/semester/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const s = data.data;
+                    isEditingSemester = true;
+                    document.getElementById('semesterModalTitle').textContent = 'Edit Semester';
+                    document.getElementById('semesterId').value = s.id;
+                    document.getElementById('semester_nama').value = s.nama;
+                    document.getElementById('semester_tahun').value = s.tahun_akademik;
+                    document.getElementById('semester_periode').value = s.periode;
+                    document.getElementById('semester_mulai').value = s.tanggal_mulai ? s.tanggal_mulai.split('T')[0] : '';
+                    document.getElementById('semester_selesai').value = s.tanggal_selesai ? s.tanggal_selesai.split('T')[0] : '';
+                    document.getElementById('semester_active').value = s.is_active ? '1' : '0';
+                    const modal = new bootstrap.Modal(document.getElementById('semesterModal'));
+                    modal.show();
+                }
+            } catch (error) {
+                console.error('Error loading semester:', error);
+            }
+        }
+
+        async function saveSemester() {
+            const id = document.getElementById('semesterId').value;
+            const nama = document.getElementById('semester_nama').value.trim();
+            const tahun_akademik = document.getElementById('semester_tahun').value.trim();
+            const periode = document.getElementById('semester_periode').value;
+            const tanggal_mulai = document.getElementById('semester_mulai').value;
+            const tanggal_selesai = document.getElementById('semester_selesai').value;
+            const is_active = document.getElementById('semester_active').value === '1';
+
+            if (!nama || !tahun_akademik || !tanggal_mulai || !tanggal_selesai) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Field yang bertanda * harus diisi!' });
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const url = isEditingSemester ? `${API_URL}/semester/${id}` : `${API_URL}/semester`;
+                const method = isEditingSemester ? 'PUT' : 'POST';
+                const body = { nama, tahun_akademik, periode, tanggal_mulai, tanggal_selesai, is_active };
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Berhasil!', text: `Semester berhasil ${isEditingSemester ? 'diupdate' : 'ditambahkan'}` });
+                    bootstrap.Modal.getInstance(document.getElementById('semesterModal')).hide();
+                    loadSemester();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error saving semester:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal menyimpan data' });
+            }
+        }
+
+        async function deleteSemester(id) {
+            const result = await Swal.fire({
+                title: 'Konfirmasi Hapus',
+                text: 'Apakah Anda yakin ingin menghapus semester ini?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            });
+            if (!result.isConfirmed) return;
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/semester/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Berhasil!', text: 'Semester berhasil dihapus' });
+                    loadSemester();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error deleting semester:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal menghapus semester' });
+            }
+        }
+    </script>
+</body>
+</html>

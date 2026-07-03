@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis AI - DocuTeach AI</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <link href="../../assets/css/dark-mode.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> DocuTeach AI</h3>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-th-large" aria-hidden="true"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="upload.html">
+                        <i class="fas fa-upload" aria-hidden="true"></i> Upload Dokumen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="dokumen-saya.html">
+                        <i class="fas fa-file-alt" aria-hidden="true"></i> Dokumen Saya
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="analisis-ai.html" aria-current="page">
+                        <i class="fas fa-robot" aria-hidden="true"></i> Analisis AI
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()" aria-label="Logout">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <nav class="navbar-top d-flex justify-content-between align-items-center" aria-label="Top Navigation">
+                <div>
+                    <button class="btn btn-link d-md-none" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h5 class="d-inline mb-0">Analisis AI - Deteksi Kemiripan</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i> 
+                        <span id="usernameDisplay">Dosen</span>
+                    </span>
+                    <button class="btn btn-link" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()" aria-label="Logout from application">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Check Similarity -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-search" aria-hidden="true"></i> Cek Kemiripan Dokumen</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label for="similarityDokumenSelect" class="form-label">Pilih Dokumen</label>
+                            <select class="form-control" id="similarityDokumenSelect" aria-label="Select document to check similarity">
+                                <option value="">-- Pilih Dokumen --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button class="btn btn-primary w-100" onclick="checkSimilarity()" aria-label="Check similarity">
+                                <i class="fas fa-robot" aria-hidden="true"></i> Cek Kemiripan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="similarityResults" class="similarity-results-container">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-chart-bar" aria-hidden="true"></i> Hasil Deteksi Kemiripan</h6>
+                    </div>
+                    <div class="card-body similarity-result-content" id="similarityResultContent">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat Analisis -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-history" aria-hidden="true"></i> Riwayat Analisis</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="historyTable" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Dokumen</th>
+                                    <th>Similarity</th>
+                                    <th>Dokumen Target</th>
+                                    <th>Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr><td colspan="4" class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+    
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let historyTable = null;
+        const dtLang = {
+            processing: "Sedang memproses...",
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ data",
+            info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+            infoEmpty: "Menampilkan 0 sampai 0 dari 0 data",
+            infoFiltered: "(difilter dari _MAX_ total data)",
+            loadingRecords: "Memuat...",
+            zeroRecords: "Tidak ada data yang ditemukan",
+            emptyTable: "Tidak ada data",
+            paginate: {
+                first: "Pertama",
+                previous: "Sebelumnya",
+                next: "Selanjutnya",
+                last: "Terakhir"
+            },
+            aria: {
+                sortAscending: ": aktifkan untuk mengurutkan kolom ascending",
+                sortDescending: ": aktifkan untuk mengurutkan kolom descending"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            if (usernameDisplay && user.username) usernameDisplay.textContent = user.username;
+            loadDokumenForSelect();
+            loadHistory();
+        });
+
+        async function loadDokumenForSelect() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dokumen?limit=100`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const select = document.getElementById('similarityDokumenSelect');
+                    select.innerHTML = '<option value="">-- Pilih Dokumen --</option>';
+                    data.data.forEach(d => {
+                        select.innerHTML += `<option value="${d.id}">${d.judul} (${d.kategori_nama || 'Uncategorized'})</option>`;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading dokumen:', error);
+            }
+        }
+
+        async function checkSimilarity() {
+            const dokumenId = document.getElementById('similarityDokumenSelect').value;
+            if (!dokumenId) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Pilih dokumen terlebih dahulu!' });
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                
+                Swal.fire({
+                    title: 'Memproses...',
+                    text: 'Menganalisis kemiripan dokumen',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                const response = await fetch(`${API_URL}/similarity/check/${dokumenId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                Swal.close();
+
+                if (data.success) {
+                    displayResults(data.data);
+                    loadHistory();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error checking similarity:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal mengecek kemiripan' });
+            }
+        }
+
+        function displayResults(data) {
+            const container = document.getElementById('similarityResultContent');
+            const resultsDiv = document.getElementById('similarityResults');
+            
+            resultsDiv.classList.add('show');
+
+            const source = data.source_document;
+            const similar = data.similar_documents || [];
+            const hasHigh = data.has_high_similarity;
+
+            let html = `
+                <div class="alert ${hasHigh ? 'alert-danger' : 'alert-info'} similarity-alert">
+                    <h6><i class="fas fa-${hasHigh ? 'exclamation-triangle' : 'info-circle'}" aria-hidden="true"></i> 
+                    ${hasHigh ? '⚠️ Materi ini memiliki kemiripan tinggi dengan dokumen sebelumnya!' : 'Tidak ditemukan kemiripan tinggi'}</h6>
+                    <p><strong>Dokumen Sumber:</strong> ${source.judul} (${source.dosen_nama || 'Unknown'})</p>
+                </div>
+            `;
+
+            if (similar.length > 0) {
+                html += `
+                    <div class="similarity-table-container">
+                        <h6>Dokumen dengan Kemiripan Tertinggi:</h6>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Judul</th>
+                                        <th>Dosen</th>
+                                        <th>Kategori</th>
+                                        <th>Similarity</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                `;
+                
+                similar.forEach((doc, index) => {
+                    const color = doc.is_high_similarity ? 'danger' : doc.similarity_score > 50 ? 'warning' : 'info';
+                    html += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${doc.judul}</td>
+                            <td>${doc.dosen_nama || 'Unknown'}</td>
+                            <td>${doc.kategori_nama || '-'}</td>
+                            <td>
+                                <div class="progress">
+                                    <div class="progress-bar bg-${color}" role="progressbar" 
+                                         style="width: ${doc.similarity_score}%;" 
+                                         aria-valuenow="${doc.similarity_score}" aria-valuemin="0" aria-valuemax="100">
+                                        ${doc.similarity_score}%
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `<p class="text-muted">Tidak ditemukan dokumen dengan kemiripan.</p>`;
+            }
+
+            container.innerHTML = html;
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function loadHistory() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/similarity/high-similarity?threshold=0`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) renderHistory(data.data);
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        function renderHistory(data) {
+            const tbody = document.getElementById('historyTableBody');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            <i class="fas fa-history fa-3x d-block mb-2" aria-hidden="true"></i>
+                            Belum ada riwayat analisis
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            data.forEach(item => {
+                const similarity = Math.round(item.similarity_score * 100);
+                const color = similarity >= 80 ? 'danger' : similarity >= 50 ? 'warning' : 'info';
+                
+                html += `
+                    <tr>
+                        <td>${item.source_judul || '-'}</td>
+                        <td>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar bg-${color}" role="progressbar" 
+                                     style="width: ${similarity}%;" 
+                                     aria-valuenow="${similarity}" aria-valuemin="0" aria-valuemax="100">
+                                    ${similarity}%
+                                </div>
+                            </div>
+                        </td>
+                        <td>${item.target_judul || '-'}</td>
+                        <td><small>${new Date(item.comparison_date).toLocaleDateString('id-ID')}</small></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            if (historyTable) historyTable.destroy();
+            historyTable = $('#historyTable').DataTable({
+                responsive: true,
+                language: dtLang,
+                order: [[3, 'desc']],
+                pageLength: 10
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+/* ========================================
+   DOCUTEACH AI - DARK MODE STYLES
+   Version: 1.0.0
+   ======================================== */
+
+body.dark-mode {
+    background: #1a1a1a;
+    color: #e0e0e0;
+}
+
+/* ========================================
+   DARK MODE - SIDEBAR
+   ======================================== */
+body.dark-mode .sidebar {
+    background: #2d2d2d;
+    border-right-color: #3d3d3d;
+}
+
+body.dark-mode .sidebar-brand {
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .sidebar-brand h3 {
+    color: #ffffff;
+}
+
+body.dark-mode .sidebar .nav-link {
+    color: #b0b0b0;
+}
+
+body.dark-mode .sidebar .nav-link:hover {
+    background: #3d3d3d;
+    color: #ffffff;
+}
+
+body.dark-mode .sidebar .nav-link.active {
+    background: #1a73e8;
+    color: #ffffff;
+}
+
+/* ========================================
+   DARK MODE - MAIN CONTENT
+   ======================================== */
+body.dark-mode .main-content {
+    background: #1a1a1a;
+}
+
+body.dark-mode .navbar-top {
+    background: #2d2d2d;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .navbar-top h5 {
+    color: #ffffff;
+}
+
+body.dark-mode .navbar-top .btn-link {
+    color: #b0b0b0;
+}
+
+body.dark-mode .navbar-top .btn-link:hover {
+    color: #ffffff;
+    background: #3d3d3d;
+}
+
+/* ========================================
+   DARK MODE - STATS CARDS
+   ======================================== */
+body.dark-mode .stats-card {
+    background: #2d2d2d;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .stats-card .stats-number {
+    color: #ffffff;
+}
+
+body.dark-mode .stats-card .stats-label {
+    color: #b0b0b0;
+}
+
+body.dark-mode .stats-card .icon {
+    color: #4a8af4;
+}
+
+/* Stats Card Colors in Dark Mode */
+body.dark-mode .stats-card-blue { border-left-color: #4a8af4; }
+body.dark-mode .stats-card-green { border-left-color: #5ab86e; }
+body.dark-mode .stats-card-yellow { border-left-color: #fdd663; }
+body.dark-mode .stats-card-red { border-left-color: #f05a4a; }
+body.dark-mode .stats-card-purple { border-left-color: #b36cd9; }
+body.dark-mode .stats-card-teal { border-left-color: #4dd0e1; }
+
+/* Icon Colors in Dark Mode */
+body.dark-mode .icon-blue { color: #4a8af4; }
+body.dark-mode .icon-green { color: #5ab86e; }
+body.dark-mode .icon-yellow { color: #fdd663; }
+body.dark-mode .icon-red { color: #f05a4a; }
+body.dark-mode .icon-purple { color: #b36cd9; }
+body.dark-mode .icon-teal { color: #4dd0e1; }
+
+/* ========================================
+   DARK MODE - CARDS
+   ======================================== */
+body.dark-mode .card {
+    background: #2d2d2d;
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .card-header {
+    background: #3d3d3d;
+    border-bottom-color: #4d4d4d;
+    color: #ffffff;
+}
+
+body.dark-mode .card-body {
+    color: #e0e0e0;
+}
+
+/* ========================================
+   DARK MODE - TABLES
+   ======================================== */
+body.dark-mode .table {
+    color: #e0e0e0;
+}
+
+body.dark-mode .table th {
+    color: #b0b0b0;
+    border-bottom-color: #4d4d4d;
+}
+
+body.dark-mode .table td {
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+    background: #252525;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+    background: #3d3d3d;
+}
+
+/* ========================================
+   DARK MODE - FORMS
+   ======================================== */
+body.dark-mode .form-control {
+    background: #3d3d3d;
+    border-color: #4d4d4d;
+    color: #e0e0e0;
+}
+
+body.dark-mode .form-control:focus {
+    background: #3d3d3d;
+    border-color: #1a73e8;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+body.dark-mode .form-label {
+    color: #e0e0e0;
+}
+
+/* ========================================
+   DARK MODE - BUTTONS
+   ======================================== */
+body.dark-mode .btn-primary {
+    background: #1a73e8;
+}
+
+body.dark-mode .btn-primary:hover {
+    background: #1557b0;
+}
+
+body.dark-mode .btn-outline-primary {
+    color: #4a8af4;
+    border-color: #4a8af4;
+}
+
+body.dark-mode .btn-outline-primary:hover {
+    background: #1a73e8;
+    color: #ffffff;
+}
+
+body.dark-mode .btn-link {
+    color: #b0b0b0;
+}
+
+body.dark-mode .btn-link:hover {
+    color: #ffffff;
+    background: #3d3d3d;
+}
+
+/* ========================================
+   DARK MODE - BADGES
+   ======================================== */
+body.dark-mode .badge.bg-secondary {
+    background: #4d4d4d !important;
+    color: #e0e0e0;
+}
+
+body.dark-mode .badge.bg-success {
+    background: #2d7a3d !important;
+}
+
+body.dark-mode .badge.bg-warning {
+    background: #b8860b !important;
+    color: #ffffff;
+}
+
+body.dark-mode .badge.bg-danger {
+    background: #b71c1c !important;
+}
+
+/* ========================================
+   DARK MODE - DROPDOWN
+   ======================================== */
+body.dark-mode .dropdown-menu {
+    background: #2d2d2d;
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .dropdown-item {
+    color: #e0e0e0;
+}
+
+body.dark-mode .dropdown-item:hover {
+    background: #3d3d3d;
+    color: #ffffff;
+}
+
+body.dark-mode .dropdown-divider {
+    border-color: #3d3d3d;
+}
+
+/* ========================================
+   DARK MODE - MODAL
+   ======================================== */
+body.dark-mode .modal-content {
+    background: #2d2d2d;
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .modal-header {
+    border-bottom-color: #3d3d3d;
+}
+
+body.dark-mode .modal-footer {
+    border-top-color: #3d3d3d;
+}
+
+body.dark-mode .modal-title {
+    color: #ffffff;
+}
+
+body.dark-mode .btn-close {
+    filter: invert(1);
+}
+
+/* ========================================
+   DARK MODE - ALERTS
+   ======================================== */
+body.dark-mode .alert-success {
+    background: #1e3a2a;
+    color: #81c784;
+    border-color: #2d5a3d;
+}
+
+body.dark-mode .alert-danger {
+    background: #3a1e1e;
+    color: #ef9a9a;
+    border-color: #5a2d2d;
+}
+
+body.dark-mode .alert-warning {
+    background: #3a351e;
+    color: #ffd54f;
+    border-color: #5a4d2d;
+}
+
+body.dark-mode .alert-info {
+    background: #1e2a3a;
+    color: #90caf9;
+    border-color: #2d4d5a;
+}
+
+/* ========================================
+   DARK MODE - SCROLLBAR
+   ======================================== */
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #2d2d2d;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: #4d4d4d;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: #5d5d5d;
+}
+
+/* ========================================
+   DARK MODE - MISC
+   ======================================== */
+body.dark-mode .text-muted {
+    color: #b0b0b0 !important;
+}
+
+body.dark-mode .border {
+    border-color: #3d3d3d !important;
+}
+
+body.dark-mode hr {
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .bg-white {
+    background: #2d2d2d !important;
+}
+
+body.dark-mode .bg-light {
+    background: #252525 !important;
+}
+
+body.dark-mode .loading-overlay {
+    background: rgba(26, 26, 26, 0.8);
+}
+
+/* ========================================
+   DARK MODE - LOGIN PAGE
+   ======================================== */
+body.dark-mode .login-card {
+    background: #2d2d2d;
+}
+
+body.dark-mode .login-header .logo h1 {
+    color: #ffffff;
+}
+
+body.dark-mode .login-header .subtitle {
+    color: #b0b0b0;
+}
+
+body.dark-mode .login-form .form-label {
+    color: #e0e0e0;
+}
+
+body.dark-mode .login-footer {
+    color: #b0b0b0;
+}
+
+/* ========================================
+   DARK MODE - SWEETALERT2 OVERRIDE
+   ======================================== */
+body.dark-mode .swal2-popup {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .swal2-title {
+    color: #ffffff !important;
+}
+
+body.dark-mode .swal2-content {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .swal2-confirm {
+    background: #1a73e8 !important;
+}
+
+body.dark-mode .swal2-cancel {
+    background: #4d4d4d !important;
+    color: #e0e0e0 !important;
+}
+/* ========================================
+   DARK MODE - PROGRESS BAR
+   ======================================== */
+body.dark-mode .progress {
+    background-color: #3d3d3d;
+}
+
+body.dark-mode .progress-bar {
+    color: #ffffff;
+}
+
+body.dark-mode .progress-bar.bg-warning {
+    color: #333333;
+}
+
+/* ========================================
+   DARK MODE - SIMILARITY
+   ======================================== */
+body.dark-mode .similarity-alert {
+    background-color: #2d2d2d;
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .similarity-alert h6 {
+    color: #ffffff;
+}
+
+body.dark-mode .similarity-alert p {
+    color: #e0e0e0;
+}

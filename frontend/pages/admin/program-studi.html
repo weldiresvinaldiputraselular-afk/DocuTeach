@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Program Studi - DocuTeach AI</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <link href="../../assets/css/dark-mode.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> DocuTeach AI</h3>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-th-large" aria-hidden="true"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="users.html"><i class="fas fa-users" aria-hidden="true"></i> User</a></li>
+                <li class="nav-item"><a class="nav-link" href="dosen.html"><i class="fas fa-user-tie" aria-hidden="true"></i> Dosen</a></li>
+                <li class="nav-item"><a class="nav-link active" href="program-studi.html" aria-current="page"><i class="fas fa-university" aria-hidden="true"></i> Program Studi</a></li>
+                <li class="nav-item"><a class="nav-link" href="mata-kuliah.html"><i class="fas fa-book" aria-hidden="true"></i> Mata Kuliah</a></li>
+                <li class="nav-item"><a class="nav-link" href="semester.html"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Semester</a></li>
+                <li class="nav-item"><a class="nav-link" href="kategori.html"><i class="fas fa-folder" aria-hidden="true"></i> Kategori Dokumen</a></li>
+                <li class="nav-item"><a class="nav-link" href="dokumen.html"><i class="fas fa-file-alt" aria-hidden="true"></i> Dokumen</a></li>
+                <li class="nav-item"><a class="nav-link" href="similarity.html"><i class="fas fa-robot" aria-hidden="true"></i> AI Similarity</a></li>
+                <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-chart-bar" aria-hidden="true"></i> Laporan</a></li>
+                <li class="nav-item"><a class="nav-link" href="backup.html"><i class="fas fa-database" aria-hidden="true"></i> Backup Database</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="logout()" aria-label="Logout"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-content">
+            <nav class="navbar-top d-flex justify-content-between align-items-center" aria-label="Top Navigation">
+                <div>
+                    <button class="btn btn-link d-md-none" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h5 class="d-inline mb-0">Manajemen Program Studi</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted"><i class="fas fa-user-circle" aria-hidden="true"></i> <span id="usernameDisplay">Admin</span></span>
+                    <button class="btn btn-link" onclick="toggleDarkMode()" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()" aria-label="Logout from application"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</button>
+                </div>
+            </nav>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 class="mb-0">Daftar Program Studi</h5>
+                    <small class="text-muted">Kelola program studi yang tersedia</small>
+                </div>
+                <button class="btn btn-primary" onclick="showAddProgramStudiModal()">
+                    <i class="fas fa-plus"></i> Tambah Program Studi
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="programStudiTable" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Kode</th>
+                                    <th>Nama Program Studi</th>
+                                    <th>Jenjang</th>
+                                    <th>Akreditasi</th>
+                                    <th>Ketua</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="programStudiTableBody">
+                                <tr><td colspan="7" class="text-center"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Program Studi -->
+    <div class="modal fade" id="programStudiModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="programStudiModalTitle">Tambah Program Studi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="programStudiForm">
+                        <input type="hidden" id="programStudiId">
+                        <div class="form-group mb-3">
+                            <label for="ps_kode" class="form-label">Kode <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ps_kode" placeholder="Contoh: SI" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="ps_nama" class="form-label">Nama Program Studi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ps_nama" placeholder="Contoh: Sistem Informasi" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="ps_jenjang" class="form-label">Jenjang <span class="text-danger">*</span></label>
+                            <select class="form-control" id="ps_jenjang" required>
+                                <option value="D3">D3</option>
+                                <option value="D4">D4</option>
+                                <option value="S1" selected>S1</option>
+                                <option value="S2">S2</option>
+                                <option value="S3">S3</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="ps_akreditasi" class="form-label">Akreditasi</label>
+                            <select class="form-control" id="ps_akreditasi">
+                                <option value="">Pilih Akreditasi</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="Unggul">Unggul</option>
+                                <option value="Baik Sekali">Baik Sekali</option>
+                                <option value="Baik">Baik</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="ps_ketua" class="form-label">Ketua Program Studi</label>
+                            <select class="form-control" id="ps_ketua">
+                                <option value="">Pilih Ketua</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProgramStudi()">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+    
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let programStudiTable = null;
+        let isEditingPS = false;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            if (usernameDisplay && user.username) usernameDisplay.textContent = user.username;
+            loadDosenForSelect();
+            loadProgramStudi();
+        });
+
+        async function loadDosenForSelect() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dosen`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const select = document.getElementById('ps_ketua');
+                    select.innerHTML = '<option value="">Pilih Ketua</option>';
+                    data.data.forEach(d => {
+                        select.innerHTML += `<option value="${d.id}">${d.nama_lengkap}</option>`;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading dosen:', error);
+            }
+        }
+
+        async function loadProgramStudi() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/program-studi`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) renderProgramStudi(data.data);
+            } catch (error) {
+                console.error('Error loading program studi:', error);
+            }
+        }
+
+        function renderProgramStudi(data) {
+            const tbody = document.getElementById('programStudiTableBody');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data program studi</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            data.forEach(ps => {
+                html += `
+                    <tr>
+                        <td>${ps.id}</td>
+                        <td><strong>${ps.kode}</strong></td>
+                        <td>${ps.nama}</td>
+                        <td><span class="badge bg-primary">${ps.jenjang}</span></td>
+                        <td>${ps.akreditasi || '-'}</td>
+                        <td>${ps.ketua_nama || '-'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editProgramStudi(${ps.id})" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteProgramStudi(${ps.id})" title="Hapus"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            if (programStudiTable) programStudiTable.destroy();
+            programStudiTable = $('#programStudiTable').DataTable({
+                responsive: true,
+                language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json' },
+                order: [[0, 'desc']]
+            });
+        }
+
+        function showAddProgramStudiModal() {
+            isEditingPS = false;
+            document.getElementById('programStudiModalTitle').textContent = 'Tambah Program Studi';
+            document.getElementById('programStudiId').value = '';
+            document.getElementById('ps_kode').value = '';
+            document.getElementById('ps_nama').value = '';
+            document.getElementById('ps_jenjang').value = 'S1';
+            document.getElementById('ps_akreditasi').value = '';
+            document.getElementById('ps_ketua').value = '';
+            const modal = new bootstrap.Modal(document.getElementById('programStudiModal'));
+            modal.show();
+        }
+
+        async function editProgramStudi(id) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/program-studi/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const ps = data.data;
+                    isEditingPS = true;
+                    document.getElementById('programStudiModalTitle').textContent = 'Edit Program Studi';
+                    document.getElementById('programStudiId').value = ps.id;
+                    document.getElementById('ps_kode').value = ps.kode;
+                    document.getElementById('ps_nama').value = ps.nama;
+                    document.getElementById('ps_jenjang').value = ps.jenjang;
+                    document.getElementById('ps_akreditasi').value = ps.akreditasi || '';
+                    document.getElementById('ps_ketua').value = ps.ketua_program_studi_id || '';
+                    const modal = new bootstrap.Modal(document.getElementById('programStudiModal'));
+                    modal.show();
+                }
+            } catch (error) {
+                console.error('Error loading program studi:', error);
+            }
+        }
+
+        async function saveProgramStudi() {
+            const id = document.getElementById('programStudiId').value;
+            const kode = document.getElementById('ps_kode').value.trim();
+            const nama = document.getElementById('ps_nama').value.trim();
+            const jenjang = document.getElementById('ps_jenjang').value;
+            const akreditasi = document.getElementById('ps_akreditasi').value;
+            const ketua = document.getElementById('ps_ketua').value;
+
+            if (!kode || !nama) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Kode dan Nama harus diisi!' });
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const url = isEditingPS ? `${API_URL}/program-studi/${id}` : `${API_URL}/program-studi`;
+                const method = isEditingPS ? 'PUT' : 'POST';
+                const body = { kode, nama, jenjang, akreditasi, ketua_program_studi_id: ketua || null };
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Berhasil!', text: `Program Studi berhasil ${isEditingPS ? 'diupdate' : 'ditambahkan'}` });
+                    bootstrap.Modal.getInstance(document.getElementById('programStudiModal')).hide();
+                    loadProgramStudi();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error saving program studi:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal menyimpan data' });
+            }
+        }
+
+        async function deleteProgramStudi(id) {
+            const result = await Swal.fire({
+                title: 'Konfirmasi Hapus',
+                text: 'Apakah Anda yakin ingin menghapus program studi ini?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            });
+            if (!result.isConfirmed) return;
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/program-studi/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Berhasil!', text: 'Program Studi berhasil dihapus' });
+                    loadProgramStudi();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error deleting program studi:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal menghapus program studi' });
+            }
+        }
+    </script>
+</body>
+</html>

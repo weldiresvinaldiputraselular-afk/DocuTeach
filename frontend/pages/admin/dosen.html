@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Dosen - DocuTeach AI</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <link href="../../assets/css/style.css" rel="stylesheet">
+    <link href="../../assets/css/dark-mode.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> DocuTeach AI</h3>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-th-large" aria-hidden="true"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="users.html">
+                        <i class="fas fa-users" aria-hidden="true"></i> User
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="dosen.html" aria-current="page">
+                        <i class="fas fa-user-tie" aria-hidden="true"></i> Dosen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="program-studi.html">
+                        <i class="fas fa-university" aria-hidden="true"></i> Program Studi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="mata-kuliah.html">
+                        <i class="fas fa-book" aria-hidden="true"></i> Mata Kuliah
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="semester.html">
+                        <i class="fas fa-calendar-alt" aria-hidden="true"></i> Semester
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="kategori.html">
+                        <i class="fas fa-folder" aria-hidden="true"></i> Kategori Dokumen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="dokumen.html">
+                        <i class="fas fa-file-alt" aria-hidden="true"></i> Dokumen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="similarity.html">
+                        <i class="fas fa-robot" aria-hidden="true"></i> AI Similarity
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="fas fa-chart-bar" aria-hidden="true"></i> Laporan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="backup.html">
+                        <i class="fas fa-database" aria-hidden="true"></i> Backup Database
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()" aria-label="Logout">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <nav class="navbar-top d-flex justify-content-between align-items-center" aria-label="Top Navigation">
+                <div>
+                    <button class="btn btn-link d-md-none" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h5 class="d-inline mb-0">Manajemen Dosen</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i> 
+                        <span id="usernameDisplay">Admin</span>
+                    </span>
+                    <button class="btn btn-link" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="logout()" aria-label="Logout from application">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                    </button>
+                </div>
+            </nav>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h5 class="mb-0">Daftar Dosen</h5>
+                    <small class="text-muted">Kelola data dosen di sistem</small>
+                </div>
+                <button class="btn btn-primary" onclick="showAddDosenModal()">
+                    <i class="fas fa-plus"></i> Tambah Dosen
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="dosenTable" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>NIDN</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Email</th>
+                                    <th>Program Studi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dosenTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Dosen -->
+    <div class="modal fade" id="dosenModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dosenModalTitle">Tambah Dosen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="dosenForm">
+                        <input type="hidden" id="dosenId">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_username" class="form-label">Username <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="dosen_username" placeholder="Masukkan username" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_email" class="form-label">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="dosen_email" placeholder="Masukkan email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_password" class="form-label">Password <span class="text-danger" id="dosenPasswordRequired">*</span></label>
+                                    <input type="password" class="form-control" id="dosen_password" placeholder="Minimal 6 karakter">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_nidn" class="form-label">NIDN <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="dosen_nidn" placeholder="Masukkan NIDN" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_nama" class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="dosen_nama" placeholder="Masukkan nama lengkap" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_gelar_depan" class="form-label">Gelar Depan</label>
+                                    <input type="text" class="form-control" id="dosen_gelar_depan" placeholder="Contoh: Dr.">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_gelar_belakang" class="form-label">Gelar Belakang</label>
+                                    <input type="text" class="form-control" id="dosen_gelar_belakang" placeholder="Contoh: M.Kom.">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_telepon" class="form-label">No. Telepon</label>
+                                    <input type="text" class="form-control" id="dosen_telepon" placeholder="Masukkan no. telepon">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_program_studi" class="form-label">Program Studi</label>
+                                    <select class="form-control" id="dosen_program_studi">
+                                        <option value="">Pilih Program Studi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="dosen_status" class="form-label">Status</label>
+                                    <select class="form-control" id="dosen_status">
+                                        <option value="aktif">Aktif</option>
+                                        <option value="cuti">Cuti</option>
+                                        <option value="pensiun">Pensiun</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt-2">
+                            <i class="fas fa-info-circle"></i> <strong>Catatan:</strong> Password diisi hanya jika ingin mengubah password.
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="saveDosen()">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.0/sweetalert2.all.min.js"></script>
+    
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let dosenTable = null;
+        let isEditingDosen = false;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const usernameDisplay = document.getElementById('usernameDisplay');
+            if (usernameDisplay && user.username) {
+                usernameDisplay.textContent = user.username;
+            }
+            loadProgramStudi();
+            loadDosen();
+        });
+
+        async function loadProgramStudi() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/program-studi`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const select = document.getElementById('dosen_program_studi');
+                    select.innerHTML = '<option value="">Pilih Program Studi</option>';
+                    data.data.forEach(ps => {
+                        select.innerHTML += `<option value="${ps.id}">${ps.nama}</option>`;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading program studi:', error);
+            }
+        }
+
+        async function loadDosen() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dosen`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    renderDosen(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading dosen:', error);
+            }
+        }
+
+        function renderDosen(dosen) {
+            const tbody = document.getElementById('dosenTableBody');
+            if (!dosen || dosen.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Belum ada data dosen</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            dosen.forEach(d => {
+                const statusBadge = {
+                    'aktif': '<span class="badge bg-success">Aktif</span>',
+                    'cuti': '<span class="badge bg-warning">Cuti</span>',
+                    'pensiun': '<span class="badge bg-danger">Pensiun</span>'
+                }[d.status] || '<span class="badge bg-secondary">' + d.status + '</span>';
+
+                html += `
+                    <tr>
+                        <td>${d.id}</td>
+                        <td><strong>${d.nidn}</strong></td>
+                        <td>${d.gelar_depan || ''} ${d.nama_lengkap} ${d.gelar_belakang || ''}</td>
+                        <td>${d.email}</td>
+                        <td>${d.program_studi_nama || '-'}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editDosen(${d.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteDosen(${d.id})" title="Hapus">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            if (dosenTable) {
+                dosenTable.destroy();
+            }
+            dosenTable = $('#dosenTable').DataTable({
+                responsive: true,
+                language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json' },
+                order: [[0, 'desc']]
+            });
+        }
+
+        function showAddDosenModal() {
+            isEditingDosen = false;
+            document.getElementById('dosenModalTitle').textContent = 'Tambah Dosen';
+            document.getElementById('dosenId').value = '';
+            document.getElementById('dosen_username').value = '';
+            document.getElementById('dosen_email').value = '';
+            document.getElementById('dosen_password').value = '';
+            document.getElementById('dosen_password').required = true;
+            document.getElementById('dosenPasswordRequired').textContent = '*';
+            document.getElementById('dosen_nidn').value = '';
+            document.getElementById('dosen_nama').value = '';
+            document.getElementById('dosen_gelar_depan').value = '';
+            document.getElementById('dosen_gelar_belakang').value = '';
+            document.getElementById('dosen_telepon').value = '';
+            document.getElementById('dosen_program_studi').value = '';
+            document.getElementById('dosen_status').value = 'aktif';
+            
+            const modal = new bootstrap.Modal(document.getElementById('dosenModal'));
+            modal.show();
+        }
+
+        async function editDosen(id) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dosen/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const d = data.data;
+                    isEditingDosen = true;
+                    document.getElementById('dosenModalTitle').textContent = 'Edit Dosen';
+                    document.getElementById('dosenId').value = d.id;
+                    document.getElementById('dosen_username').value = d.username || '';
+                    document.getElementById('dosen_email').value = d.email || '';
+                    document.getElementById('dosen_password').value = '';
+                    document.getElementById('dosen_password').required = false;
+                    document.getElementById('dosenPasswordRequired').textContent = '(kosongkan jika tidak diubah)';
+                    document.getElementById('dosen_nidn').value = d.nidn;
+                    document.getElementById('dosen_nama').value = d.nama_lengkap;
+                    document.getElementById('dosen_gelar_depan').value = d.gelar_depan || '';
+                    document.getElementById('dosen_gelar_belakang').value = d.gelar_belakang || '';
+                    document.getElementById('dosen_telepon').value = d.no_telepon || '';
+                    document.getElementById('dosen_program_studi').value = d.program_studi_id || '';
+                    document.getElementById('dosen_status').value = d.status || 'aktif';
+                    
+                    const modal = new bootstrap.Modal(document.getElementById('dosenModal'));
+                    modal.show();
+                }
+            } catch (error) {
+                console.error('Error loading dosen:', error);
+            }
+        }
+
+        async function saveDosen() {
+            const id = document.getElementById('dosenId').value;
+            const username = document.getElementById('dosen_username').value.trim();
+            const email = document.getElementById('dosen_email').value.trim();
+            const password = document.getElementById('dosen_password').value;
+            const nidn = document.getElementById('dosen_nidn').value.trim();
+            const nama = document.getElementById('dosen_nama').value.trim();
+            const gelar_depan = document.getElementById('dosen_gelar_depan').value.trim();
+            const gelar_belakang = document.getElementById('dosen_gelar_belakang').value.trim();
+            const telepon = document.getElementById('dosen_telepon').value.trim();
+            const program_studi_id = document.getElementById('dosen_program_studi').value;
+            const status = document.getElementById('dosen_status').value;
+
+            if (!username || !email || !nidn || !nama) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Field yang bertanda * harus diisi!' });
+                return;
+            }
+
+            if (!isEditingDosen && !password) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Password harus diisi untuk dosen baru!' });
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const url = isEditingDosen ? `${API_URL}/dosen/${id}` : `${API_URL}/dosen`;
+                const method = isEditingDosen ? 'PUT' : 'POST';
+                
+                const body = { username, email, nidn, nama_lengkap: nama, gelar_depan, gelar_belakang, no_telepon: telepon, program_studi_id, status };
+                if (password) body.password = password;
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Berhasil!', text: `Dosen berhasil ${isEditingDosen ? 'diupdate' : 'ditambahkan'}` });
+                    bootstrap.Modal.getInstance(document.getElementById('dosenModal')).hide();
+                    loadDosen();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error saving dosen:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal menyimpan data' });
+            }
+        }
+
+        async function deleteDosen(id) {
+            const result = await Swal.fire({
+                title: 'Konfirmasi Hapus',
+                text: 'Apakah Anda yakin ingin menghapus dosen ini?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/dosen/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Berhasil!', text: 'Dosen berhasil dihapus' });
+                    loadDosen();
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Error deleting dosen:', error);
+                Swal.fire({ icon: 'error', title: 'Error', text: error.message || 'Gagal menghapus dosen' });
+            }
+        }
+    </script>
+</body>
+</html>
