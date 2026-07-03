@@ -1,5 +1,17 @@
+# Node.js
 node_modules/
 backend/node_modules/
 frontend/node_modules/
+
+# Environment
 .env
+
+# PHP/Laravel
 vendor/
+
+# Log files
+*.log
+
+# Build files
+dist/
+build/
